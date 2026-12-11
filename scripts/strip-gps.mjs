@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Removes EXIF GPS data from the gallery originals (spec §3.14, owner decision §3.16 #2).
+ * Removes EXIF GPS data from the gallery originals (owner decision "stripGps" in docs/decisions.json).
  *
  *   node scripts/strip-gps.mjs            dry run: lists the files that still carry GPS
  *   node scripts/strip-gps.mjs --write    strips GPS in place (run ONLY after Logge approved it)
  *
  * Pure JS, no dependencies: the GPS IFD is emptied and its values zeroed; image data,
  * orientation and the rest of the EXIF block stay untouched (same file size).
- * After a --write run, set "stripGps": "done" in docs/decisions.json so validate enforces it.
+ * After a --write run, set "stripGps": "done" in docs/decisions.json.
  */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { hasGps, stripGpsInPlace } from "./lib/exif.mjs";

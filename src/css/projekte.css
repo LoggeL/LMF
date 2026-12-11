@@ -1,0 +1,321 @@
+/* Projekte: Filter, Raster (4 / 3 / 2 Spalten, mobil Zeilen), Sammelkarte, Aufklappen.
+   Nur Selektoren mit Präfix .pr / .pr- verwenden. */
+
+/* ---------- Filter ---------- */
+.pr-filter { display: none; }
+.js .pr-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.pr-chip:hover { border-color: var(--ink); }
+.pr-chip[aria-pressed="true"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 10px 28px -14px var(--red);
+}
+.pr-n { margin-left: 5px; font: 500 var(--fs-meta) / 1 var(--mono); color: var(--dim); }
+.pr-chip[aria-pressed="true"] .pr-n { color: #fff; }
+
+/* ---------- Raster und Karte ---------- */
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--gap);
+}
+.pr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+.pr-sx { grid-column: span 2; }
+.js .pr:not(.pr-open):not(.pr-filtered) .pr-extra { display: none; }
+
+.pr-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9.75;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+}
+.pr-media img,
+.pr-sx-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pr-pos, 50% 50%);
+  filter: brightness(0.92);
+  transition: transform 0.7s var(--ease), filter 0.3s;
+}
+.pr-noimg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--red) 40%, transparent), transparent 70%), var(--bg2);
+  font-size: 19px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.pr-new {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--red);
+  color: #fff;
+  font: 700 var(--fs-meta) / 1.35 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.pr-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 16px 3px;
+  container: pr-body / inline-size;
+}
+.pr-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.pr-text {
+  flex: 1;
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.pr-acts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pr-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.pr-go .ic { color: var(--red2); }
+.pr .pr-code { font-size: var(--fs-meta); color: var(--dim); }
+.pr .pr-code:hover { color: var(--ink); }
+/* Rahmen nach innen: die Karte schneidet ab, was außen läge. */
+.pr .pr-code:focus-visible { outline-offset: -2px; }
+.pr-year { margin-left: auto; font: 500 var(--fs-meta) / 1 var(--mono); color: var(--dim); }
+.pr-nowrap { white-space: nowrap; }
+/* Schmale Karte: Aktionen gehen vor, das Jahr entfällt. */
+@container pr-body (max-width: 244px) {
+  .pr-acts { gap: 10px; }
+  .pr-acts .pr-year { display: none; }
+}
+
+/* Fokus auf dem Hauptlink umrahmt die ganze Karte. */
+@supports selector(:has(a)) {
+  .pr-card:not(.pr-sx):has(.pr-go:focus-visible),
+  .pr-sx-item:has(.pr-go:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .pr-sx-item:has(.pr-go:focus-visible) { border-radius: 10px; }
+  .pr .pr-go:focus-visible { outline: none; }
+}
+
+/* ---------- Sammelkarte (ShareX) ---------- */
+.pr-sx {
+  container: pr-sx / inline-size;
+  padding: 16px 16px 5px;
+  background:
+    radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--red) 22%, transparent), transparent 65%),
+    var(--card);
+}
+.pr-sx-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 12px;
+}
+.pr-sx-head .pr-title { font-size: var(--fs-h3); }
+.pr-sx-head .pr-text { grid-column: 1 / -1; }
+.pr-sx-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.pr-sx-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.pr-sx-media {
+  position: relative;
+  flex: 1;
+  min-height: 112px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg2);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+/* Höhe kommt von der Karte, nicht vom Bild. */
+.pr-sx-media img { position: absolute; inset: 0; }
+/* „Code“ steht direkt beim Namen seines Konzepts, der Rest der Zeile trennt vom nächsten. */
+.pr-sx-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+}
+/* Wird es eng, steht „Code“ bei allen drei Konzepten unter dem Namen. */
+@container pr-sx (max-width: 599px) {
+  .pr-sx-acts { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+  .pr .pr-sx-acts .pr-code { justify-content: flex-start; margin-top: -10px; }
+}
+
+/* ---------- Link zu GitHub unter dem Raster ---------- */
+.pr-gh { margin-top: 8px; text-align: right; }
+.pr-gh .link { gap: 8px; color: var(--dim); }
+.pr-gh .link:hover { color: var(--ink); }
+.pr-gh .ic { color: var(--red2); }
+
+/* ---------- Aufklappen ---------- */
+.pr-foot { display: none; }
+.js .pr-foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: clamp(18px, 1.4vw, 20px);
+}
+.pr-foot::before,
+.pr-foot::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.pr-toggle[aria-expanded="false"] .pr-t-less,
+.pr-toggle[aria-expanded="true"] .pr-t-more { display: none; }
+.pr-toggle .ic { color: var(--red2); transition: transform 0.3s var(--ease); }
+.pr-toggle[aria-expanded="true"] .ic { transform: rotate(180deg); }
+
+/* ---------- Bewegung ---------- */
+@media (hover: hover) {
+  .pr-card:not(.pr-sx):hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--red2) 65%, transparent);
+    background-color: var(--card-hover);
+    box-shadow: 0 24px 44px -26px var(--red);
+  }
+  .pr-card:not(.pr-sx):hover .pr-media img,
+  .pr-sx-item:hover .pr-sx-media img { transform: scale(1.05); filter: none; }
+  .pr-card:not(.pr-sx):hover .pr-go .ic,
+  .pr-sx-item:hover .pr-go .ic { transform: translateX(4px); }
+  .pr-sx-item:hover .pr-sx-media {
+    border-color: color-mix(in srgb, var(--red2) 75%, transparent);
+    box-shadow: 0 16px 30px -18px var(--red);
+  }
+}
+/* Aufgeklappte Karten (Klasse setzt projekte.js) */
+.pr-card.pr-anim { animation: pr-in 0.55s var(--ease) var(--pr-d, 0ms) backwards; }
+@keyframes pr-in {
+  from { opacity: 0; translate: 0 22px; }
+}
+/* Filterwechsel mit View Transitions */
+::view-transition-group(.pr-vt) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-new(.pr-vt):only-child { animation: pr-vt-in 0.45s var(--ease) both; }
+::view-transition-old(.pr-vt):only-child { animation: pr-vt-out 0.2s ease both; }
+@keyframes pr-vt-in {
+  from { opacity: 0; transform: scale(0.94); }
+}
+@keyframes pr-vt-out {
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+/* ---------- Breiten ---------- */
+@media (max-width: 1099px) {
+  .pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 819px) {
+  .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Mobil: Zeilen mit dem ganzen 16:10-Bild links oben, die Sammelkarte mit drei Vorschauen nebeneinander. */
+@media (max-width: 619px) {
+  .pr-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .pr-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .pr-media { width: clamp(92px, 31vw, 176px); aspect-ratio: 16 / 10; margin: 11px 0 11px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .pr-media img { position: absolute; inset: 0; }
+  .pr-noimg { font-size: var(--fs-meta); }
+  .pr-new { top: auto; right: auto; bottom: 4px; left: 4px; padding: 1px 6px; }
+  .pr-body { align-self: stretch; }
+  .pr-body { padding: 9px 10px 9px 11px; }
+  .pr-title { font-size: var(--fs-body); }
+  .pr-text { margin-top: 3px; font-size: var(--fs-meta); line-height: 1.38; }
+  /* 44-px-Ziele, ohne die Zeile höher zu machen */
+  .pr-acts { margin-top: 5px; min-height: 22px; gap: 18px; }
+  .pr-acts .pr-go,
+  .pr-acts .pr-code { min-height: 44px; margin-block: -11px; }
+
+  .pr-sx { display: block; grid-column: auto; padding: 12px 10px 6px; }
+  .pr-sx-head { padding-inline: 2px; }
+  .pr-sx-head .pr-title { font-size: 17px; }
+  .pr-sx-list { gap: 8px; margin-top: 10px; }
+  .pr-sx-media { flex: none; min-height: 0; aspect-ratio: 4 / 3; border-radius: 8px; }
+  .pr-sx-acts { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+  /* Der Pfeil läuft mit dem Namen mit, auch wenn der umbricht. */
+  .pr-sx-acts .pr-go { display: block; padding-top: 7px; font-size: var(--fs-meta); line-height: 1.25; }
+  .pr-sx-acts .pr-go .ic { display: inline-block; width: 12px; height: 12px; margin-left: 4px; vertical-align: -1px; }
+  .pr .pr-sx-acts .pr-code { justify-content: flex-start; margin-top: -6px; }
+
+  .js .pr-foot { gap: 12px; }
+}
+@media (max-width: 559px) {
+  .js .pr-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  .pr-chip { padding: 0 8px; font-size: var(--fs-meta); }
+  .pr-sx-head .pr-year { display: none; }
+}
+/* 320 px: neben „Afterimage“ ist kein Platz für den Pfeil, er stünde allein in der nächsten Zeile.
+   Die Unterstreichung hält den Namen als Link erkennbar. */
+@media (max-width: 360px) {
+  .pr-sx-acts .pr-go .ic { display: none; }
+  .pr-sx-acts .pr-go { text-decoration: underline; text-decoration-color: var(--red2); text-underline-offset: 4px; }
+}
+/* Unter 360 px passen „Ausprobieren →“ und „Code“ nur mit schmalerem Bild nebeneinander.
+   Der Umbruch fängt breitere Ersatzschriften ab, statt „Code“ abzuschneiden. */
+@media (max-width: 359px) {
+  .pr-media { width: 80px; }
+  .pr-acts { flex-wrap: wrap; gap: 22px 10px; }
+  .pr-acts .pr-go { gap: 5px; font-size: var(--fs-meta); }
+}
+
+@media print {
+  .js .pr .pr-card.pr-extra { display: flex; }
+  .js .pr .pr-gh.pr-extra { display: block; }
+  .js .pr-filter,
+  .js .pr-foot { display: none; }
+}

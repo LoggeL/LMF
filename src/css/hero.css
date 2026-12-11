@@ -1,0 +1,277 @@
+/* Start: Name links, dahinter die laufende Bildwand. Bewegt wird nur transform. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  /* Niedriger als das Fenster, damit „Highlights“ unten angeschnitten ist. */
+  min-height: clamp(540px, 86vh, 960px);
+  min-height: clamp(540px, 86svh, 960px);
+  padding-top: var(--nav-top);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--bg);
+}
+
+/* ---------- Bildwand ---------- */
+.hero-wall {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  overflow: clip;
+  perspective: 1700px;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-plane {
+  --col: clamp(280px, 26vw, 500px);
+  --space: clamp(12px, 1.25vw, 20px);
+  position: absolute;
+  top: -44%;
+  left: max(45.5%, 50% - 62px); /* beginnt rechts vom Anfang des Namens, damit rechts alles frei steht */
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space);
+  height: 190%;
+  transform: rotateY(-16deg) rotateX(9deg) rotateZ(8deg);
+  transform-origin: 30% 50%;
+}
+.hero-col { flex: 0 0 var(--col); }
+.hero-col:nth-child(2) { margin-top: -90px; }
+.hero-col:nth-child(3) { margin-top: 20px; }
+.hero-col:nth-child(4) { margin-top: -150px; }
+/* Die Wand läuft nur mit JavaScript, denn ohne gäbe es keinen Pause-Knopf. Rund 30 px je Sekunde. */
+.js .hero-track { animation: hero-roll 58s linear infinite; will-change: transform; }
+.hero-col:nth-child(2) .hero-track { animation-duration: 66s; animation-direction: reverse; }
+.hero-col:nth-child(3) .hero-track { animation-duration: 54s; }
+.hero-col:nth-child(4) .hero-track { animation-duration: 72s; animation-direction: reverse; }
+/* Beim Laden fahren die Spalten einmal sichtbar ein, abwechselnd von oben und unten. */
+.js .hero-col { animation: hero-slide 1.9s var(--ease) backwards; }
+.js .hero-col:nth-child(even) { --hero-from: 600px; }
+@keyframes hero-slide { from { translate: 0 var(--hero-from, -600px); } }
+.hero.is-paused .hero-track,
+.hero.is-away .hero-track { animation-play-state: paused; }
+@keyframes hero-roll { to { transform: translate3d(0, -50%, 0); } }
+
+.hero-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--space);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 26px 50px -24px #000;
+}
+.hero-tile::after { /* feine Kante, auch auf dunklen Screenshots */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.17);
+}
+.hero-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.hero-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-pill);
+  background: rgba(7, 7, 10, 0.86);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Spalte 1 liegt am breiten Bildschirm hinter dem Namen: dort keine Schildchen. */
+.hero-col:first-child .hero-tag { display: none; }
+
+/* Abdunkelung: links dicht für die Schrift, rechts ab gut der Hälfte frei, unten Übergang zur Seite. */
+.hero-shade {
+  --shift: max(0px, 50vw - 720px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--bg) 0, rgba(7, 7, 10, 0.62) 8%, rgba(7, 7, 10, 0) 24%),
+    linear-gradient(180deg, rgba(7, 7, 10, 0.94) 0, rgba(7, 7, 10, 0.8) var(--nav-top), rgba(7, 7, 10, 0) calc(var(--nav-top) + 96px)),
+    radial-gradient(ellipse 44% 40% at 3% 58%, rgba(217, 4, 41, 0.28), rgba(217, 4, 41, 0)),
+    linear-gradient(90deg,
+      var(--bg) 0,
+      var(--bg) calc(var(--shift) + min(30vw, 432px)),
+      rgba(7, 7, 10, 0.86) calc(var(--shift) + min(44vw, 634px)),
+      rgba(7, 7, 10, 0.66) calc(var(--shift) + min(54vw, 778px)),
+      rgba(7, 7, 10, 0.24) calc(var(--shift) + min(61vw, 878px)),
+      rgba(7, 7, 10, 0) calc(var(--shift) + min(68vw, 979px)));
+}
+
+/* ---------- Name, Satz, Knöpfe ---------- */
+.hero-copy { margin-block: auto; padding-block: 16px; }
+.hero-name {
+  --nf: clamp(88px, min(15.8vw, 27vh), 248px);
+  text-shadow: 0 2px 12px rgba(7, 7, 10, 0.85), 0 0 44px rgba(7, 7, 10, 0.8); /* lesbar auch über hellen Kacheln */
+  width: max-content;
+  max-width: 100%;
+  font-size: var(--nf);
+  font-weight: 900;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+.hero-n1 {
+  display: flex;
+  margin-left: -0.062em; /* Vorbreite des L ausgleichen: bündig mit dem Satz darunter */
+  letter-spacing: -0.04em;
+  clip-path: inset(-8% -8% 0 -8%);
+}
+.hero-n1 span { display: block; }
+.hero-n2 {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.13em;
+  padding-right: 0.05em;
+  color: var(--red);
+  font-size: 0.282em;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.hero-gap { width: 0.3em; }
+.hero-claim {
+  max-width: 21.5em;
+  margin-top: clamp(20px, 3.8vh, 34px);
+  font-size: clamp(19px, 2.02vw, 29px);
+  font-weight: 500;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 3.4vh, 32px); }
+.hero-cta .btn { padding-inline: 30px; font-size: 15px; }
+.hero-cta .btn:not(.btn--primary) { background: rgba(7, 7, 10, 0.62); }
+
+/* ---------- Zahlen und Pause ---------- */
+.hero-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: clamp(18px, 3vh, 28px);
+}
+.hero-stats { display: flex; gap: clamp(26px, 3.6vw, 52px); }
+.hero-stats a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--dim);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.hero-stats b {
+  color: var(--ink);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero-stats a:hover { color: var(--ink); }
+.hero-pause { display: none; background: rgba(7, 7, 10, 0.7); }
+.js .hero-pause { display: inline-grid; }
+.hero-pause .ic--play,
+.hero.is-paused .hero-pause .ic--pause { display: none; }
+.hero.is-paused .hero-pause .ic--play { display: inline-block; }
+
+/* ---------- Auftritt (einmalig) ---------- */
+.hero-wall { animation: hero-arrive 0.7s var(--ease) both; }
+.hero-n1 span { animation: hero-up 1s var(--ease) both; animation-delay: calc(var(--i) * 55ms + 80ms); }
+.hero-n2 span { animation: hero-fade 0.8s var(--ease) both; animation-delay: calc(var(--i) * 30ms + 420ms); }
+.hero-claim { animation: hero-fade 0.9s 0.55s var(--ease) both; }
+.hero-cta { animation: hero-fade 0.9s 0.66s var(--ease) both; }
+.hero-foot { animation: hero-fade 0.9s 0.8s var(--ease) both; }
+@keyframes hero-arrive { from { opacity: 0; transform: scale(1.06); } }
+@keyframes hero-up { from { transform: translateY(104%); } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(22px); } }
+
+/* Beim Scrollen bleibt die Wand etwas zurück (nur wo der Browser das selbst rechnen kann). */
+@supports (animation-timeline: scroll()) {
+  .hero-plane {
+    animation: hero-depth linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes hero-depth { to { translate: 0 140px; } }
+}
+
+/* ---------- Hochformat und Handy: Wand oben, Name unten ---------- */
+@media (max-width: 1100px) and (orientation: portrait) {
+  .hero {
+    min-height: clamp(540px, 88vh, 1000px);
+    min-height: clamp(540px, 88svh, 1000px);
+  }
+  .hero-wall {
+    bottom: 27%;
+    perspective: 1000px;
+    /* Hinter der Navigation keine Wand, sonst stehen Schildchen als Textreste neben den Links. */
+    -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--nav-top) - 12px), #000 calc(var(--nav-top) + 32px));
+    mask-image: linear-gradient(180deg, transparent calc(var(--nav-top) - 12px), #000 calc(var(--nav-top) + 32px));
+  }
+  .hero-plane {
+    --col: clamp(212px, 40vw, 330px);
+    --space: 10px;
+    top: -24%;
+    left: calc(50% - var(--col) * 1.86);
+    height: 170%;
+    transform: rotateY(-10deg) rotateX(10deg) rotateZ(9deg);
+    transform-origin: 50% 50%;
+  }
+  .hero-col:nth-child(4) { display: none; }
+  .hero-col:first-child .hero-tag { display: block; }
+  /* Kleinere Kacheln, also kürzere Dauer für dasselbe Tempo. */
+  .js .hero-col .hero-track { animation-duration: 38s; }
+  .js .hero-col:nth-child(2) .hero-track { animation-duration: 44s; }
+  .hero-tile { border-radius: 9px; }
+  .hero-tag { left: 7px; bottom: 7px; padding: 3px 9px; font-size: 13px; }
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(7, 7, 10, 0.94) 0, rgba(7, 7, 10, 0.82) var(--nav-top), rgba(7, 7, 10, 0) calc(var(--nav-top) + 64px)),
+      radial-gradient(ellipse 90% 30% at 0% 74%, rgba(217, 4, 41, 0.26), rgba(217, 4, 41, 0)),
+      linear-gradient(0deg,
+        var(--bg) 0,
+        var(--bg) 32%,
+        rgba(7, 7, 10, 0.9) 42%,
+        rgba(7, 7, 10, 0.4) 53%,
+        rgba(7, 7, 10, 0) 66%);
+  }
+  .hero-copy { margin-block: auto 0; padding-block: 0 4px; }
+  .hero-name { --nf: min(26vw, 168px); }
+  .hero-n1 { margin-left: -0.06em; }
+  .hero-claim { margin-top: 18px; font-size: clamp(17px, 4.6vw, 22px); }
+  .hero-cta { margin-top: 20px; gap: 10px; }
+  .hero-cta .btn { min-height: 48px; padding-inline: 22px; font-size: 14px; }
+  .hero-foot { align-items: center; padding-block: 14px 16px; }
+  .hero-stats { gap: 28px; }
+  .hero-stats a { gap: 8px; }
+  .hero-stats b { font-size: 26px; }
+}
+@media (max-width: 360px) {
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn { flex: 1 1 auto; padding-inline: 8px; font-size: 13px; }
+  .hero-stats a { letter-spacing: 0.1em; }
+}
+/* Sehr niedrige Fenster (Handy quer): Höhe richtet sich nur nach dem Inhalt. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 0; }
+  .hero .hero-name { --nf: clamp(72px, 27vh, 120px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-pause { display: none; } /* es bewegt sich nichts */
+}

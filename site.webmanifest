@@ -1,14 +1,14 @@
 {
   "name": "Logge Media Forge",
   "short_name": "LMF",
-  "description": "Ich bin Logge. In meiner Werkstatt entstehen Web-Apps, Spiele, KI-Experimente und Filme.",
+  "description": "Ich bin Logge. Ich baue Apps, Spiele und KI-Tools und drehe Filme.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#ede9e2",
-  "background_color": "#ede9e2",
+  "theme_color": "#07070a",
+  "background_color": "#07070a",
   "icons": [
     {
       "src": "favicon.svg",

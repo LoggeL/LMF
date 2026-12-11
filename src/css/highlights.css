@@ -1,0 +1,162 @@
+/* Highlights: oben der vollständige 16:10-Screenshot (unverfälscht, nichts liegt darüber),
+   darunter Text und Aktionen. Mobil 1 Spalte, ab 701 px 2 Spalten, ab 1120 px 3 Spalten. */
+
+/* Oben und unten läuft der Schein in --bg aus, sonst steht an den Abschnittsgrenzen eine Kante. */
+.hl {
+  background:
+    linear-gradient(var(--bg), transparent 160px, transparent calc(100% - 160px), var(--bg)),
+    radial-gradient(52% 34% at 100% 0%, rgba(217, 4, 41, 0.13), transparent 70%),
+    var(--bg);
+}
+.hl .section-head p { padding-bottom: 2px; }
+
+.hl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+/* ---------- Kachel ---------- */
+/* Heller als der Abschnitt und mit deutlichem Rand, damit auch dunkle Screenshots stehen. */
+.hl-tile {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  background: #16161d;
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.hl-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--red2);
+  box-shadow: 0 26px 60px -32px rgba(217, 4, 41, 0.85);
+}
+.hl-tile:has(.hl-go:focus-visible) { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus); }
+
+/* ---------- Screenshot ---------- */
+/* Im HTML nach dem Text (Überschrift zuerst), sichtbar darüber. */
+.hl-shot {
+  order: -1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: #0a0a0e;
+}
+.hl-shot img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.hl-ph { width: 46%; height: auto; color: rgba(217, 4, 41, 0.55); }
+
+/* ---------- Text ---------- */
+/* Nicht positionieren: der gestreckte Link soll die ganze Kachel abdecken. */
+.hl-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px 12px;
+  border-top: 1px solid var(--line);
+}
+.hl-meta { letter-spacing: 0.01em; }
+.hl-title {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  hyphens: manual;
+}
+.hl-text {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.hl-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto; /* Aktionen stehen in einer Reihe auf gleicher Höhe */
+  padding-top: 10px;
+}
+
+/* Hauptaktion. Ohne transform/position, sonst schrumpft der gestreckte Link auf den Knopf. */
+.hl-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.hl-tile:hover .hl-go { border-color: var(--red); background: var(--red); color: #fff; }
+.hl-go:focus-visible { outline-color: var(--ink); }
+
+.hl-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color 0.2s, color 0.2s;
+}
+.hl-code:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+/* ---------- Mobil: eine Spalte, kompakt ---------- */
+/* Titel, Satz, dann die Aktionen als Textlinks (wie in den Projektzeilen).
+   Die Zeile mit Tags und Jahr entfällt, sonst wird der Abschnitt zu lang. */
+@media (max-width: 700px) {
+  .hl .section-head p { display: none; }
+
+  .hl-body { padding: 10px 14px 2px; }
+  .hl-meta { display: none; }
+  .hl-title { margin: 0; }
+  .hl-text { margin-top: 2px; }
+  .hl-acts { gap: 18px; padding-top: 0; }
+  .hl-go,
+  .hl-tile:hover .hl-go { padding: 0; border-color: transparent; background: none; color: var(--ink); font-size: var(--fs-small); }
+  .hl-go .ic { color: var(--red2); }
+}
+
+/* ---------- Tablet: zwei Spalten ---------- */
+@media (min-width: 701px) {
+  .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hl-title { font-size: 22px; }
+}
+
+/* ---------- Breit: drei Spalten ---------- */
+@media (min-width: 1120px) {
+  .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hl-body { padding: 14px 20px 12px; }
+  .hl-title { font-size: clamp(22px, 1.75vw, 25px); }
+}
+
+/* Sehr schmale Kachel (kleine Telefone) */
+@container (max-width: 296px) {
+  .hl-body { padding-inline: 12px; }
+  .hl-tag2, .hl-tag2 + .hl-dot { display: none; }
+  .hl-title { font-size: 19px; }
+  .hl-code { gap: 5px; padding: 0 4px; }
+}

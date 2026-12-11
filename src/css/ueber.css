@@ -1,0 +1,273 @@
+/* Über mich: heller Abschnitt. Nur Selektoren mit Präfix .ue / .ue-. */
+/* ---------- Kopf: Text links, Zahlen und Galerie rechts ---------- */
+.ue-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+.ue .ue-head { margin-bottom: 15px; }
+.ue-lead {
+  max-width: 25em;
+  font-size: clamp(19px, 1.8vw, 26px);
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.ue-text {
+  max-width: 36em;
+  margin-top: 11px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.ue-facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 2px solid var(--ink);
+}
+.ue-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 14px 12px 0 0;
+}
+.ue-fact + .ue-fact { padding-left: 16px; border-left: 1px solid var(--line); }
+.ue-value {
+  font-size: clamp(32px, 3.7vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.ue-label {
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- Fotogalerie ---------- */
+.ue-gallery {
+  display: block;
+  margin-top: 20px;
+  padding: 8px 8px 6px;
+  border-radius: var(--r-lg);
+  background: #111116;
+  color: #fff;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.ue-gallery:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -24px rgba(17, 17, 22, 0.75); }
+.ue-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ue-shots img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 11px;
+  transition: transform 0.45s var(--ease), filter 0.45s;
+}
+.ue-gallery:hover .ue-shots img { transform: translateY(-2px); filter: brightness(1.18); }
+.ue-gallery:hover .ue-shots img:nth-child(2) { transition-delay: 40ms; }
+.ue-gallery:hover .ue-shots img:nth-child(3) { transition-delay: 80ms; }
+.ue-gline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 8px 0;
+}
+.ue-gtitle { font-size: 16px; font-weight: 800; white-space: nowrap; }
+.ue-gmeta { color: #b9b7c0; font-size: 13px; line-height: 1.35; }
+.ue-gline .ic { width: 20px; height: 20px; margin-left: auto; color: #fff; }
+.ue-gallery:hover .ic { transform: translateX(4px); }
+
+/* ---------- Zeitstrahl: waagrecht, von links nach rechts ---------- */
+.ue-time { margin-top: clamp(24px, 2vw, 28px); }
+.ue-tl {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: 2px auto;
+}
+.ue-tl::before {
+  content: "";
+  grid-area: 1 / 1 / 2 / -2; /* endet am letzten Punkt */
+  background: var(--ink);
+  transform-origin: left;
+}
+.ue-step {
+  position: relative;
+  grid-row: 2;
+  grid-column: var(--col);
+  min-width: 0;
+  padding: 15px 12px 0 14px;
+  border-left: 1px solid var(--line2);
+}
+.ue-step::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -7.5px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--red);
+  box-sizing: content-box;
+  margin: -3px 0 -3px -3px;
+}
+.ue-step:last-child::after { box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.24); }
+.ue-year {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.ue-step:last-child .ue-year { color: var(--red2); }
+.ue-step p { color: var(--soft); font-size: 13px; line-height: 1.45; overflow-wrap: break-word; }
+
+/* Zeichnet sich beim ersten Sichtkontakt (Klassen setzt ueber.js) */
+.ue-wait::before { transform: scaleX(0); }
+.ue-wait .ue-step { opacity: 0; translate: 0 10px; }
+.ue-go::before { transition: transform 1.4s var(--ease); }
+.ue-go .ue-step {
+  transition: opacity 0.55s var(--ease), translate 0.55s var(--ease);
+  transition-delay: calc(var(--i) * 70ms + 80ms);
+}
+
+/* ---------- Partner ---------- */
+.ue-partners { margin-top: 24px; }
+.ue-sub { margin-bottom: 10px; font-weight: 600; }
+.ue-plist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 10px; }
+.ue-partner {
+  position: relative; /* hält die .vh-Hinweise in der wischbaren Reihe */
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 14px;
+  height: 100%;
+  min-height: 68px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  transition: transform 0.2s var(--ease), border-color 0.2s;
+}
+a.ue-partner:hover { transform: translateY(-2px); border-color: var(--ink); }
+.ue-logo { display: grid; grid-row: 1 / span 2; place-items: center; align-self: center; width: 80px; height: 48px; }
+.ue-logo img { width: 80px; height: 48px; object-fit: contain; }
+.ue-mono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #111116;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.ue-pname { align-self: end; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.ue-ptext { align-self: start; margin-top: 2px; color: var(--dim); font-size: 13px; line-height: 1.4; }
+
+/* ---------- Schmaler: Zeitstrahl senkrecht ---------- */
+@media (max-width: 1099px) {
+  .ue-tl { display: block; columns: 2; column-gap: 36px; }
+  .ue-tl::before { display: none; }
+  .ue-step {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: baseline;
+    break-inside: avoid;
+    padding: 0 0 12px 18px;
+    border-left: 2px solid var(--ink);
+  }
+  .ue-step::after { top: 5px; left: -4px; width: 12px; height: 12px; margin: -3px 0 0 -3px; }
+  /* Die Linie beginnt am ersten und endet am letzten Punkt. */
+  .ue-step:first-child { border-left-color: transparent; background: linear-gradient(var(--ink), var(--ink)) -2px 10px / 2px 100% no-repeat; }
+  .ue-step:last-child { border-left-color: transparent; background: linear-gradient(var(--ink), var(--ink)) -2px 0 / 2px 10px no-repeat; }
+  .ue-year { margin: 0; font-size: 18px; }
+  .ue-step p { font-size: 14px; }
+}
+/* Zwei Spalten mit fester Aufteilung: In jeder Spalte beginnt und endet die Linie an einem Punkt. */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .ue-tl { display: grid; columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--half), auto); grid-auto-flow: column; }
+  .ue-step { grid-row: auto; grid-column: auto; align-content: start; }
+  .ue-step--start { border-left-color: transparent; background: linear-gradient(var(--ink), var(--ink)) -2px 10px / 2px 100% no-repeat; }
+  .ue-step--end { border-left-color: transparent; background: linear-gradient(var(--ink), var(--ink)) -2px 0 / 2px 10px no-repeat; }
+}
+@media (max-width: 960px) {
+  .ue-plist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .ue-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ue-lead { font-size: 19px; }
+  .ue-text { margin-top: 12px; font-size: 15px; }
+  .ue-fact { padding-top: 12px; }
+  .ue-fact + .ue-fact { padding-left: 12px; }
+  .ue-facts[data-n="4"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .ue-facts[data-n="4"] .ue-fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ue-gmeta { font-size: 13px; }
+  .ue-shots { gap: 4px; }
+  .ue-shots img { border-radius: 10px; }
+  .ue-tl { columns: 1; }
+  .ue-step { grid-template-columns: 38px minmax(0, 1fr); column-gap: 8px; padding-bottom: 8px; padding-left: 15px; }
+  .ue-step::after { top: 4px; left: -4px; width: 10px; height: 10px; }
+  .ue-year { font-size: 14px; }
+  .ue-step p { font-size: 13px; line-height: 1.4; }
+
+  /* Partner als wischbare Reihe */
+  .ue-plist {
+    display: flex;
+    gap: 10px;
+    margin-inline: calc(var(--pad) * -1);
+    padding: 6px var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .ue-plist::-webkit-scrollbar { display: none; }
+  .ue-plist > li { flex: 0 0 min(236px, 72vw); scroll-snap-align: start; }
+  .ue-partner {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: 10px 12px;
+    padding: 14px;
+  }
+  .ue-logo { grid-row: 1; width: 72px; height: 40px; }
+  .ue-logo img { width: 72px; height: 40px; }
+  .ue-mono { width: 40px; height: 40px; }
+  .ue-mono { font-size: 17px; }
+  .ue-pname { align-self: center; }
+  .ue-ptext { grid-column: 1 / -1; margin: 0; }
+}
+@media (max-width: 380px) {
+  .ue-value { font-size: 27px; }
+  .ue-fact + .ue-fact { padding-left: 10px; }
+  .ue-gline { flex-wrap: wrap; column-gap: 10px; row-gap: 0; padding-bottom: 6px; }
+  .ue-gmeta { order: 3; flex-basis: 100%; }
+}
+/* 320 px: „Öffentliche“ und „Gummibärenbande“ sollen in ihrer Spalte bleiben. */
+@media (max-width: 360px) {
+  .ue-fact { padding-right: 4px; }
+  .ue-fact + .ue-fact { padding-left: 8px; }
+  .ue-pname { font-size: 14px; }
+}
+@media print {
+  .ue-wait::before { transform: none; }
+  .ue-wait .ue-step { opacity: 1; translate: none; }
+}

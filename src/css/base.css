@@ -1,0 +1,385 @@
+/* Grundlagen: Tokens, Typografie, Knöpfe, Abschnitte, Navigation, Footer.
+   Basis ist Entwurf „Kino“. Pfade in CSS immer als ../assets/... schreiben. */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../assets/fonts/Montserrat-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Flächen und Text (dunkel ist Standard, .section--light/--red setzen sie neu) */
+  --bg: #07070a;
+  --bg2: #0c0c11;
+  --card: #101016;
+  --card-hover: #14141b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.18);
+  --ink: #f6f4f1;
+  --soft: #c9c7cf;
+  --dim: #a6a4ae;
+
+  /* Rot wie im Logo */
+  --red: #d90429;
+  --red-hover: #ee0a31;
+  --red2: #ff3350; /* Rot für Text, Rahmen und Fokus auf der aktuellen Fläche */
+  --focus: #ff3350;
+
+  /* Off-White */
+  --paper: #f3f0ea;
+
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Schrift: nie unter 13 px */
+  --fs-meta: 13px;
+  --fs-small: 14px;
+  --fs-body: 15px;
+  --fs-lead: clamp(17px, 1.4vw, 20px);
+  --fs-h3: clamp(19px, 1.7vw, 23px);
+  --fs-h2: clamp(40px, 5.6vw, 80px);
+
+  --wrap: 1312px;
+  --pad: clamp(16px, 4.5vw, 64px);
+  --gap: clamp(12px, 1.4vw, 20px);
+  --sec-y: clamp(44px, 4vw, 56px); /* ein Abstand für alle Abschnitte, nicht überschreiben */
+  --r: 14px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  --nav-h: 64px;   /* Höhe der festen Leiste beim Scrollen */
+  --nav-top: 64px; /* Höhe ganz oben (schmal zweizeilig) */
+
+  --ease: cubic-bezier(0.16, 0.8, 0.2, 1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+html:not(.js) { scroll-padding-top: calc(var(--nav-top) + 8px); }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--fs-body) / 1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4 { line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- Hilfsklassen ---------- */
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+.skip:focus { top: 8px; }
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.meta {
+  font: 500 var(--fs-meta) / 1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+/* Ganze Kachel klickbar: Kachel position:relative, Hauptlink .stretch, weitere Links .above */
+.stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.above { position: relative; z-index: 2; }
+
+/* ---------- Abschnitte ---------- */
+.section {
+  position: relative;
+  padding-block: var(--sec-y);
+  background: var(--bg);
+  color: var(--ink);
+}
+.section--cont { padding-top: 0; } /* folgt auf dieselbe Fläche */
+.section--light {
+  color-scheme: light;
+  --bg: var(--paper);
+  --bg2: #eae6de;
+  --card: #fff;
+  --card-hover: #fff;
+  --line: rgba(17, 17, 22, 0.11);
+  --line2: rgba(17, 17, 22, 0.24);
+  --ink: #111116;
+  --soft: #35333b;
+  --dim: #5a5862;
+  --red2: #bd0324;
+  --focus: #bd0324;
+}
+.section--red {
+  --bg: var(--red);
+  --bg2: #b80322;
+  --card: rgba(0, 0, 0, 0.16);
+  --card-hover: rgba(0, 0, 0, 0.26);
+  --line: rgba(255, 255, 255, 0.26);
+  --line2: rgba(255, 255, 255, 0.5);
+  --ink: #fff;
+  --soft: #fff;
+  --dim: #fff; /* kleine Beschriftungen auf Rot brauchen 4,5:1 */
+  --red2: #fff;
+  --focus: #fff;
+}
+
+/* ---------- Abschnittskopf ---------- */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-bottom: clamp(20px, 2vw, 28px);
+}
+.section-head h2 {
+  font-size: var(--fs-h2);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.section-head h2::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 6px;
+  margin-bottom: 22px;
+  background: var(--red);
+}
+.section-head p { max-width: 30em; font-size: 16px; color: var(--dim); }
+
+/* ---------- Knöpfe und Links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--ink); }
+.btn--primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 10px 40px -12px rgba(217, 4, 41, 0.85);
+}
+.btn--primary:hover { background: var(--red-hover); border-color: var(--red-hover); }
+.btn--s { min-height: 44px; padding: 0 18px; gap: 8px; font-size: 13px; box-shadow: none; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--line2);
+  transition: text-decoration-color 0.2s;
+}
+.link:hover { text-decoration-color: var(--red2); }
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line2);
+  border-radius: 50%;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.icon-btn:hover { border-color: var(--ink); }
+.ic {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  transition: transform 0.2s;
+}
+.ic--solid { fill: currentColor; stroke: none; }
+a:hover > .ic--arrow { transform: translate(2px, -2px); }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  /* border-box: sonst kachelt der Verlauf in den 1px-Rand und zieht eine dunkle Linie. */
+  background: linear-gradient(rgba(7, 7, 10, 0.9), rgba(7, 7, 10, 0)) border-box;
+  transition: background-color 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+.nav.solid,
+html:not(.js) .nav {
+  background: rgba(7, 7, 10, 0.92);
+  border-color: var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h); }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand-logo { flex: none; width: 44px; height: 26px; color: var(--red); }
+.nav-links ul { display: flex; gap: clamp(2px, 1.5vw, 22px); }
+.nav-links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #d6d4da;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 6px 6px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+.nav-links a:hover,
+.nav-links a[aria-current] { color: #fff; }
+.nav-links a:hover::after,
+.nav-links a[aria-current]::after { transform: scaleX(1); }
+.nav-links a:focus-visible { outline-offset: -3px; }
+
+/* Nur optisch weg: Der Link oben links behält seinen Namen für Screenreader. */
+@media (max-width: 760px) {
+  .nav .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Schmal: Marke oben, alle Links darunter. Beim Scrollen bleibt nur die Linkzeile. */
+@media (max-width: 560px) {
+  :root { --nav-h: 48px; --nav-top: 96px; }
+  .nav-in { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; height: auto; }
+  .nav .brand { align-self: flex-start; height: 48px; }
+  .nav .brand span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .nav-links { height: 48px; padding-top: 2px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links ul { justify-content: space-between; gap: 0; min-width: max-content; }
+  .nav-links a { padding: 0 2px; }
+  .nav-links a::after { inset-inline: 2px; }
+  .nav.solid { transform: translateY(-48px); }
+  .nav.solid:has(.brand:focus-visible) { transform: none; }
+}
+@media (max-width: 360px) {
+  .nav .nav-in { padding-inline: 6px; }
+  .nav .brand { padding-left: 10px; }
+  .nav-links a { padding: 0; letter-spacing: -0.01em; }
+  .nav-links a::after { inset-inline: 0; }
+}
+
+/* ---------- Footer ---------- */
+.foot { border-top: 1px solid var(--line); background: var(--bg); color: var(--dim); font-size: 13px; }
+.foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 18px;
+}
+.foot .brand { color: var(--ink); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.foot-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.foot-links a:hover { color: var(--ink); }
+@media (max-width: 560px) {
+  .foot-in, .foot-links { justify-content: center; }
+}
+
+/* ---------- Einblenden (Klassen setzt base.js, ohne JavaScript bleibt alles sichtbar) ---------- */
+.rv-wait { opacity: 0; translate: 0 28px; }
+.rv-in {
+  transition: opacity 0.7s var(--ease), translate 0.7s var(--ease) !important;
+  transition-delay: var(--rv-delay, 0ms) !important;
+}
+
+/* Sprungziel alter Links */
+.is-target { outline: 2px solid var(--red2) !important; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rv-wait { opacity: 1; translate: none; }
+}
+@media print {
+  .rv-wait { opacity: 1; translate: none; }
+}

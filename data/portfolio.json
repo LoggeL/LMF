@@ -1,0 +1,970 @@
+{
+  "updated": "2026-12-11",
+  "projects": [
+    {
+      "id": "melodai",
+      "title": "MelodAI",
+      "kind": "ki",
+      "tags": [
+        "Karaoke",
+        "KI",
+        "Web-App"
+      ],
+      "year": 2024,
+      "text": "Karaoke zu fast jedem Song: KI trennt Gesang und Instrumental, der Text läuft Wort für Wort mit.",
+      "url": "https://melodai.logge.top/about",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/MelodAI",
+      "image": "assets/img/projects/melodai.webp",
+      "alt": "MelodAI-Player mit mitlaufendem Songtext und Reglern für Gesang und Instrumental",
+      "youtube": null,
+      "featured": 1,
+      "isNew": false
+    },
+    {
+      "id": "voxel-blitz",
+      "title": "Voxel Blitz",
+      "kind": "spiele",
+      "tags": [
+        "Shooter",
+        "Multiplayer",
+        "3D"
+      ],
+      "year": 2026,
+      "text": "Shooter im Browser mit zerstörbaren Block-Arenen: 17 Waffen, 16 Karten, Bots und bis zu 32 Leute pro Raum.",
+      "url": "https://voxel.logge.top/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/voxel-blitz",
+      "image": "assets/img/projects/voxel-blitz.webp",
+      "alt": "Voxel Blitz aus der Ich-Perspektive: Sturmgewehr, Container und ein gelber Kran",
+      "youtube": null,
+      "featured": 2,
+      "isNew": false
+    },
+    {
+      "id": "theater-website",
+      "title": "Kolpingtheater Ramsen",
+      "kind": "apps",
+      "tags": [
+        "Website",
+        "Tickets",
+        "Next.js"
+      ],
+      "year": 2025,
+      "text": "Website fürs Theater: Platz im Saalplan reservieren und ein Ticket mit QR-Code bekommen.",
+      "url": "https://kolpingtheater-ramsen.de",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/Kolpingtheater-Ramsen/next-theater",
+      "image": "assets/img/projects/theater-website.webp",
+      "alt": "Platzwahl im Saalplan: Bühne und sieben Sitzreihen",
+      "youtube": null,
+      "featured": 3,
+      "isNew": false
+    },
+    {
+      "id": "learn-ai",
+      "title": "Learn AI",
+      "kind": "ki",
+      "tags": [
+        "Lernen",
+        "KI",
+        "Interaktiv"
+      ],
+      "year": 2026,
+      "text": "64 Themen zu Sprachmodellen und KI zum Selbstausprobieren, auf Deutsch und Englisch, ohne Anmeldung.",
+      "url": "https://learn.logge.top",
+      "urlLabel": "Ausprobieren",
+      "repo": "https://github.com/LoggeL/learn-guide",
+      "image": "assets/img/projects/learn-ai.webp",
+      "alt": "Startseite von Learn AI mit Themenliste und der Überschrift „Verstehe, wie LLMs funktionieren“",
+      "youtube": null,
+      "featured": 4,
+      "isNew": false
+    },
+    {
+      "id": "bulli-drive",
+      "title": "Bulli Drive",
+      "kind": "spiele",
+      "tags": [
+        "Rennen",
+        "Multiplayer",
+        "3D"
+      ],
+      "year": 2025,
+      "text": "Mit dem VW Bulli durch eine Küstenstadt: frei fahren, Rennen auf sechs Strecken oder Party-Modus.",
+      "url": "https://bulli.logge.top/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/Bulli-Drive",
+      "image": "assets/img/projects/bulli-drive.webp",
+      "alt": "VW Bulli auf einer Straße mit Palmen, dazu Minikarte und Tacho",
+      "youtube": null,
+      "featured": 5,
+      "isNew": false
+    },
+    {
+      "id": "jet-loop-reactor",
+      "title": "Strahlschlaufenreaktor",
+      "kind": "apps",
+      "tags": [
+        "Simulation",
+        "Chemietechnik",
+        "3D"
+      ],
+      "year": 2026,
+      "text": "3D-Simulation eines Chemiereaktors: Regler verschieben und sehen, wie sich Blasen, Strömung und Reaktion ändern.",
+      "url": "https://loggel.github.io/jet-loop-reactor/",
+      "urlLabel": "Ausprobieren",
+      "repo": "https://github.com/LoggeL/jet-loop-reactor",
+      "image": "assets/img/projects/jet-loop-reactor.webp",
+      "alt": "3D-Modell des Reaktors mit beschrifteten Bauteilen, Reglern und berechneten Werten",
+      "youtube": null,
+      "featured": 6,
+      "isNew": false
+    },
+    {
+      "id": "geo-game",
+      "title": "GeoGames",
+      "kind": "spiele",
+      "tags": [
+        "Geografie",
+        "Täglich",
+        "Rangliste"
+      ],
+      "year": 2026,
+      "text": "Zehn Geografie-Spiele, jeden Tag neu: Flaggen, Umrisse, Orte auf der Karte. Mit gemeinsamer Rangliste.",
+      "url": "https://geo.logge.top",
+      "urlLabel": "Spielen",
+      "repo": null,
+      "image": "assets/img/projects/geo-game.webp",
+      "alt": "GeoGames: Europakarte mit Pins für die Spiele des Tages",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "flow-and-fire",
+      "title": "Flow & Fire",
+      "kind": "spiele",
+      "tags": [
+        "Strategie",
+        "Echtzeit",
+        "KI-Gegner"
+      ],
+      "year": 2026,
+      "text": "Echtzeitstrategie im Browser: Basis bauen, Masse und Energie im Blick behalten und gegen die KI kämpfen.",
+      "url": "https://flow-and-fire.logge.top/?menu=1",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/flow-and-fire",
+      "image": "assets/img/projects/flow-and-fire.webp",
+      "alt": "Gefecht in Flow & Fire mit Gebäuden, Einheiten und Bauleiste",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "crowdsec-dashboard",
+      "title": "CrowdSec Defense Grid",
+      "kind": "apps",
+      "tags": [
+        "Dashboard",
+        "Security",
+        "3D"
+      ],
+      "year": 2026,
+      "text": "Dashboard für das Sicherheitstool CrowdSec: Ein drehbarer 3D-Globus zeigt, von wo der eigene Server angegriffen wird.",
+      "url": "https://github.com/LoggeL/crowdsec-dashboard",
+      "urlLabel": "Zum Code",
+      "repo": "https://github.com/LoggeL/crowdsec-dashboard",
+      "image": "assets/img/projects/crowdsec-dashboard.webp",
+      "alt": "CrowdSec-Dashboard im Demo-Modus mit grünem 3D-Globus, Kennzahlen und Diagramm",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "lautstaerkeampel",
+      "title": "Lautstärkeampel",
+      "kind": "apps",
+      "tags": [
+        "Schule",
+        "Mikrofon",
+        "Web-App"
+      ],
+      "year": 2026,
+      "text": "Zeigt der Klasse in Grün, Gelb und Rot, wie laut die Gruppenarbeit ist. Nichts wird aufgenommen.",
+      "url": "https://loggel.github.io/lautstaerkeampel/",
+      "urlLabel": "Ausprobieren",
+      "repo": "https://github.com/LoggeL/lautstaerkeampel",
+      "image": "assets/img/projects/lautstaerkeampel.webp",
+      "alt": "Lautstärkeampel auf Gelb mit dem Hinweis „Etwas leiser, bitte“",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "nachtplan",
+      "title": "Nachtplan",
+      "kind": "apps",
+      "tags": [
+        "Schlaf",
+        "Rechner",
+        "Web-App"
+      ],
+      "year": 2026,
+      "text": "Rechnet nach Schlafzyklen aus, wann du ins Bett gehen oder aufstehen kannst. Ohne Konto und Tracking.",
+      "url": "https://sleep.logge.top",
+      "urlLabel": "Ausprobieren",
+      "repo": "https://github.com/LoggeL/sleep",
+      "image": "assets/img/projects/nachtplan.webp",
+      "alt": "Nachtplan: Weckzeit 07:00 und vorgeschlagene Zeiten zum Schlafengehen",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "selantis-rpg",
+      "title": "Selantis RPG",
+      "kind": "spiele",
+      "tags": [
+        "RPG",
+        "Pixelgrafik",
+        "Prototyp"
+      ],
+      "year": 2026,
+      "text": "Das Spiel zu unserer Filmtrilogie Selantis: Welt erkunden und rundenbasiert auf Spielfeldern kämpfen. Noch ein Prototyp.",
+      "url": "https://selantis.logge.top/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/selantis-rpg",
+      "image": "assets/img/projects/selantis-rpg.webp",
+      "alt": "Titelbildschirm „Die Chroniken von Selantis“ unter einem Sternenhimmel",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "bomberman-web",
+      "title": "Bomberman",
+      "kind": "spiele",
+      "tags": [
+        "Arcade",
+        "Multiplayer",
+        "Bots"
+      ],
+      "year": 2026,
+      "text": "Bomberman mit sechs Arenen und Bots: zu zweit an einer Tastatur oder online bis zu viert per Raumcode.",
+      "url": "https://bomberman.logge.top/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/bomberman-web",
+      "image": "assets/img/projects/bomberman-web.webp",
+      "alt": "Bomberman-Runde mit vier Figuren zwischen Blöcken, Bomben und Explosionen",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "powerpoint-karaoke",
+      "title": "PowerPoint Karaoke",
+      "kind": "spiele",
+      "tags": [
+        "Partyspiel",
+        "Improvisation"
+      ],
+      "year": 2025,
+      "text": "17 absurde Foliensätze zum Vortragen aus dem Stegreif, etwa „Elternabend als kommunales Strafgericht“.",
+      "url": "https://loggel.github.io/PowerPointKaraoke/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/PowerPointKaraoke",
+      "image": "assets/img/projects/powerpoint-karaoke.webp",
+      "alt": "PowerPoint Karaoke im Office-Look mit Folienliste und der Titelfolie „Elternabend“",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "arcanum",
+      "title": "Arcanum",
+      "kind": "spiele",
+      "tags": [
+        "Escape-Room",
+        "3D",
+        "Rätsel"
+      ],
+      "year": 2026,
+      "text": "3D-Escape-Room im Browser: Rätsel lösen und aus dem Turm eines Magiers entkommen, die Zeit läuft mit.",
+      "url": "https://loggel.github.io/arcanum/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/arcanum",
+      "image": "assets/img/projects/arcanum.webp",
+      "alt": "Runde 3D-Kammer mit Lampen, Flaschenregal, Kessel und verschlossener Tür",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "coop-sudoku",
+      "title": "Coop Sudoku",
+      "kind": "spiele",
+      "tags": [
+        "Sudoku",
+        "Multiplayer"
+      ],
+      "year": 2025,
+      "text": "Sudoku per Link: gemeinsam an einem Brett, mit Chat und den Cursorn der anderen, oder um die Wette auf eigenen Brettern.",
+      "url": "https://sudoku.logge.top",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/coop-sudoku",
+      "image": "assets/img/projects/coop-sudoku.webp",
+      "alt": "Startseite von Coop Sudoku: gemeinsam oder gegeneinander wählen und Raum erstellen",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "setlist",
+      "title": "Bands",
+      "kind": "apps",
+      "tags": [
+        "Konzerte",
+        "Festivals",
+        "Web-App"
+      ],
+      "year": 2026,
+      "text": "Mein Konzerttagebuch: anstehende Shows, Wunschliste, gesehene Bands und Festival-Line-ups.",
+      "url": "https://bands.logge.top",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/setlist",
+      "image": "assets/img/projects/setlist.webp",
+      "alt": "Bands: Liste der Festival-Line-ups 2027 mit Filtern",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "poolparty-website",
+      "title": "JP Poolparty",
+      "kind": "apps",
+      "tags": [
+        "Event",
+        "Anmeldung",
+        "Website"
+      ],
+      "year": 2019,
+      "text": "Mit realjupeters gebaute Website zur JP Poolparty mit Anmeldung, Mitbringliste, Helferplan und Musikwünschen.",
+      "url": "https://poolparty.jupeters.de",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/realjupeters/realjupeters.github.io",
+      "image": "assets/img/projects/poolparty-website.webp",
+      "alt": "Startseite „Poolparty 2027“ mit Lichterkette und Termin",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "sharex-capture-engine",
+      "title": "ShareX · Capture Engine",
+      "kind": "apps",
+      "tags": [
+        "Webdesign",
+        "Konzept",
+        "Three.js"
+      ],
+      "year": 2026,
+      "text": "Inoffizieller Entwurf für die Website des Screenshot-Tools ShareX, mit drehbarem 3D-Objekt.",
+      "url": "https://loggel.github.io/sharex-capture-engine/",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/sharex-capture-engine",
+      "image": "assets/img/projects/sharex-capture-engine.webp",
+      "alt": "ShareX-Entwurf Capture Engine: große Überschrift neben einem 3D-Logo",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "sharex-win98",
+      "title": "ShareX · Windows 98",
+      "kind": "apps",
+      "tags": [
+        "Webdesign",
+        "Konzept",
+        "Retro"
+      ],
+      "year": 2026,
+      "text": "Inoffizieller Entwurf: die ShareX-Website als bedienbarer Windows-98-Desktop mit Fenstern und Startmenü.",
+      "url": "https://loggel.github.io/sharex-win98/",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/sharex-win98",
+      "image": "assets/img/projects/sharex-win98.webp",
+      "alt": "ShareX-Entwurf als Windows-98-Desktop mit Fenstern und offenem Startmenü",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "sharex-afterimage",
+      "title": "ShareX · Afterimage",
+      "kind": "apps",
+      "tags": [
+        "Webdesign",
+        "Konzept",
+        "KI-Bilder"
+      ],
+      "year": 2026,
+      "text": "Inoffizieller Entwurf der ShareX-Website im Magazin-Layout, mit KI-generierten Bildern.",
+      "url": "https://loggel.github.io/sharex-afterimage-lab/",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/sharex-afterimage-lab",
+      "image": "assets/img/projects/sharex-afterimage.webp",
+      "alt": "ShareX-Entwurf Afterimage: gelbe Überschrift vor einem violett-grünen Wirbel",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "kniffel",
+      "title": "Kniffel",
+      "kind": "spiele",
+      "tags": [
+        "Würfelspiel",
+        "Multiplayer"
+      ],
+      "year": 2026,
+      "text": "Kniffel für bis zu sechs Leute, jeder am eigenen Handy, mit Raumcode und Live-Punktestand.",
+      "url": "https://kniffel.logge.top",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/kniffel",
+      "image": "assets/img/projects/kniffel.webp",
+      "alt": "Startbildschirm von Kniffel: Name eingeben, Raum erstellen oder beitreten",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "beatguessr",
+      "title": "BeatGuessr",
+      "kind": "spiele",
+      "tags": [
+        "Musik",
+        "Quiz",
+        "Party"
+      ],
+      "year": 2025,
+      "text": "Musikquiz mit 660 Songs von 1960 bis 2025: Titel und Interpret erraten oder Songs nach Jahr einsortieren.",
+      "url": "https://loggel.github.io/BeatGuessr/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/BeatGuessr",
+      "image": "assets/img/projects/beatguessr.webp",
+      "alt": "BeatGuessr: Auswahl zwischen den Modi Classic, Timeline und Buzzer",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "transcripator",
+      "title": "Transcripator",
+      "kind": "ki",
+      "tags": [
+        "Transkription",
+        "KI",
+        "Web-App"
+      ],
+      "year": 2024,
+      "text": "Audio hochladen oder aufnehmen und Abschrift, geglätteten Text und Zusammenfassung bekommen.",
+      "url": "https://transcripator.logge.top",
+      "urlLabel": "Ausprobieren",
+      "repo": "https://github.com/LoggeL/TranscripatorWeb",
+      "image": "assets/img/projects/transcripator.webp",
+      "alt": "Transcripator mit Feld zum Hochladen oder Aufnehmen von Audio",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "spotify-viz",
+      "title": "Spotify-Hörbericht",
+      "kind": "apps",
+      "tags": [
+        "Datenanalyse",
+        "Spotify",
+        "TypeScript"
+      ],
+      "year": 2026,
+      "text": "Meine Spotify-Historie 2017 bis 2026 als Bericht: 437.138 Wiedergaben, Top-Künstler, Rekorde und Skip-Raten.",
+      "url": "https://loggel.github.io/spotify-viz/logge/",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/spotify-viz",
+      "image": "assets/img/projects/spotify-viz.webp",
+      "alt": "Spotify-Hörbericht mit Kennzahlen und Kacheln zu Rekorden",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "loggerythm",
+      "title": "LoggeRythm",
+      "kind": "apps",
+      "tags": [
+        "Musik",
+        "Android",
+        "Self-Hosting"
+      ],
+      "year": 2026,
+      "text": "Mein eigener Musikplayer für Web und Android mit synchronen Lyrics. Privates Projekt, kein öffentlicher Dienst.",
+      "url": "https://github.com/LoggeL/LoggeRythm",
+      "urlLabel": "Zum Code",
+      "repo": "https://github.com/LoggeL/LoggeRythm",
+      "image": "assets/img/projects/loggerythm.webp",
+      "alt": "LoggeRythm im Browser mit Playlist und Warteschlange",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "turbo-roformer",
+      "title": "turbo-roformer",
+      "kind": "ki",
+      "tags": [
+        "Audio-KI",
+        "Python",
+        "CPU"
+      ],
+      "year": 2026,
+      "text": "Trennt Gesang und Instrumental ohne Grafikkarte, im eigenen Benchmark 6,7-mal schneller als python-audio-separator.",
+      "url": "https://github.com/LoggeL/turbo-roformer",
+      "urlLabel": "Zum Code",
+      "repo": "https://github.com/LoggeL/turbo-roformer",
+      "image": "assets/img/projects/turbo-roformer.webp",
+      "alt": "README von turbo-roformer mit Benchmark-Tabelle zu Laufzeit und Klangqualität",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "immich-federation",
+      "title": "immich-federation",
+      "kind": "apps",
+      "tags": [
+        "Fotos",
+        "Self-Hosting",
+        "Immich"
+      ],
+      "year": 2026,
+      "text": "Für die Foto-App Immich: Alben von Freunden erscheinen in der eigenen Mediathek, die Originale bleiben bei ihnen.",
+      "url": "https://github.com/LoggeL/immich-federation",
+      "urlLabel": "Zum Code",
+      "repo": "https://github.com/LoggeL/immich-federation",
+      "image": "assets/img/projects/immich-federation.webp",
+      "alt": "Immich-Album „Sommer in den Bergen“ mit dem Hinweis, von welchem Server es stammt",
+      "youtube": null,
+      "featured": null,
+      "isNew": true
+    },
+    {
+      "id": "oilbert",
+      "title": "Oilbert’s Adventure",
+      "kind": "spiele",
+      "tags": [
+        "Endless-Runner",
+        "JavaScript"
+      ],
+      "year": 2025,
+      "text": "Endless-Runner: Ein kleiner rot-weißer VW-Bus springt von Plattform zu Plattform und weicht Bomben aus.",
+      "url": "https://loggel.github.io/OilbertsAdventure/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/OilbertsAdventure",
+      "image": "assets/img/projects/oilbert.webp",
+      "alt": "Rot-weißer VW-Bus, orange Plattformen und Schraubenschlüssel vor blauem Himmel",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "codex-quota-widget",
+      "title": "Codex Quota Widget",
+      "kind": "apps",
+      "tags": [
+        "Android",
+        "Widget",
+        "KI-Tool"
+      ],
+      "year": 2026,
+      "text": "Android-Widget für die Codex-Limits mehrerer Konten, mit Prognose, wie viel bis zum Reset verbraucht sein wird.",
+      "url": "https://github.com/LoggeL/codex-quota-widget",
+      "urlLabel": "Zum Code",
+      "repo": "https://github.com/LoggeL/codex-quota-widget",
+      "image": "assets/img/projects/codex-quota-widget.webp",
+      "alt": "Widget mit den Testkonten „Privat“ und „Arbeit“, Verbrauch und Prognose",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "voll-o-meter",
+      "title": "Voll-O-Meter",
+      "kind": "apps",
+      "tags": [
+        "Rechner",
+        "Party",
+        "Web-App"
+      ],
+      "year": 2023,
+      "text": "Schätzt den Promillewert aus den angetippten Getränken. Keine Messung, die Daten bleiben im Browser.",
+      "url": "https://loggel.github.io/VollOMeter/",
+      "urlLabel": "Ausprobieren",
+      "repo": "https://github.com/LoggeL/VollOMeter",
+      "image": "assets/img/projects/voll-o-meter.webp",
+      "alt": "Voll-O-Meter mit Live-Schätzung in Promille und Angaben zur Person",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "spyfall",
+      "title": "Spyfall",
+      "kind": "spiele",
+      "tags": [
+        "Partyspiel",
+        "Offline"
+      ],
+      "year": 2019,
+      "text": "Partyspiel für ein Handy, das reihum geht: Alle kennen den Ort, nur der Spion nicht. Auch offline.",
+      "url": "https://loggel.github.io/spyfall/",
+      "urlLabel": "Spielen",
+      "repo": "https://github.com/LoggeL/spyfall",
+      "image": "assets/img/projects/spyfall.webp",
+      "alt": "Startbildschirm von Spyfall mit Spielerzahl und Start-Knopf",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "palatina-films-website",
+      "title": "Palatina-Films-Website",
+      "kind": "apps",
+      "tags": [
+        "Website",
+        "After Effects",
+        "Archiv"
+      ],
+      "year": 2018,
+      "text": "Meine erste richtige Website, 2018 für die Filmgruppe, mit eigenen After-Effects-Animationen. Heute Archiv.",
+      "url": "https://loggel.github.io/PalatinaFilms/",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/PalatinaFilms",
+      "image": "assets/img/projects/palatina-films-website.webp",
+      "alt": "Startseite der Palatina-Films-Website mit Menü und Logo",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "corona-board",
+      "title": "Corona Board",
+      "kind": "apps",
+      "tags": [
+        "Daten",
+        "Dashboard",
+        "Archiv"
+      ],
+      "year": 2020,
+      "text": "COVID-19-Dashboard vom Frühjahr 2020 mit Weltkarte, Verläufen und Rohdaten. Heute ein Archiv.",
+      "url": "https://loggel.github.io/CoronaBoard/",
+      "urlLabel": "Ansehen",
+      "repo": "https://github.com/LoggeL/CoronaBoard",
+      "image": "assets/img/projects/corona-board.webp",
+      "alt": "Corona Board: rot eingefärbte Weltkarte der aktiven Fälle",
+      "youtube": null,
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "selantis",
+      "title": "Die Chroniken von Selantis",
+      "kind": "filme",
+      "tags": [
+        "Fantasy",
+        "VFX",
+        "Trilogie"
+      ],
+      "year": 2015,
+      "text": "Ich habe die VFX gemacht und im dritten Teil meine erste Hauptrolle gespielt.",
+      "url": "https://www.youtube.com/playlist?list=PLUron51rWgon7UQuXYib-eS6MZtTybpvw",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Selantis.webp",
+      "alt": "Zwei Darsteller in mittelalterlichen Kostümen in einem Raum mit Holzbalken",
+      "youtube": "3PNiiK653uQ",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "infected",
+      "title": "Infected",
+      "kind": "filme",
+      "tags": [
+        "Kurzfilm",
+        "Action",
+        "VFX"
+      ],
+      "year": 2023,
+      "text": "Action-Kurzfilm, in 48 Stunden gedreht, mit praktischen Effekten und Kampfszenen.",
+      "url": "https://www.youtube.com/watch?v=6iNdfsbZWHs",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Infected.webp",
+      "alt": "Titelbild „Infected“ mit Stadtsilhouette und Biogefahr-Zeichen",
+      "youtube": "6iNdfsbZWHs",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "exception",
+      "title": "Exception",
+      "kind": "filme",
+      "tags": [
+        "Kurzfilm",
+        "Hackathon"
+      ],
+      "year": 2022,
+      "text": "Entstanden bei einem 48-Stunden-Film-Hackathon.",
+      "url": "https://www.youtube.com/watch?v=uhlAo1chnlM",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Exception.webp",
+      "alt": "Titelkarte mit dem Schriftzug „Exception“ auf Schwarz",
+      "youtube": "uhlAo1chnlM",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2026",
+      "title": "Ski 2026 · Portes du Soleil",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski",
+        "Hochformat"
+      ],
+      "year": 2026,
+      "text": "Der Aftermovie zu unserem Skiurlaub in den Portes du Soleil, diesmal im Hochformat geschnitten.",
+      "url": "https://www.youtube.com/watch?v=ZjB-0SG0icU",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2026.webp",
+      "alt": "Verschneite Berggipfel mit der Aufschrift „Aftermovie Ski Trip 2026“",
+      "youtube": "ZjB-0SG0icU",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2024-epic",
+      "title": "Ski 2024 · Epic Cut",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski",
+        "Drohne"
+      ],
+      "year": 2024,
+      "text": "Unser Skiurlaub in Flachau als Aftermovie mit Drohnenaufnahmen.",
+      "url": "https://www.youtube.com/watch?v=rZaMHwuKFcw",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2024epic.webp",
+      "alt": "Illustration eines Skifahrers zwischen Feuerstreifen auf dem Weg ins Tal",
+      "youtube": "rZaMHwuKFcw",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2022",
+      "title": "Ski 2022 · Zillertal",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski"
+      ],
+      "year": 2022,
+      "text": "Unser Skiurlaub im Zillertal als Aftermovie.",
+      "url": "https://www.youtube.com/watch?v=GVPzXOix2sk",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2022.webp",
+      "alt": "Ein Skifahrer jubelt mit erhobenen Stöcken über den Wolken",
+      "youtube": "GVPzXOix2sk",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "sailing-2022",
+      "title": "Segeln 2022",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Segeln"
+      ],
+      "year": 2022,
+      "text": "Unsere Segelreise 2022 auf dem IJsselmeer als Film.",
+      "url": "https://www.youtube.com/watch?v=MbZPufQscBw",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Sailing2022.webp",
+      "alt": "Ein blaues Segelschiff im Hafen",
+      "youtube": "MbZPufQscBw",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "poolparty-2021",
+      "title": "Poolparty 2021",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Event"
+      ],
+      "year": 2021,
+      "text": "Offizieller Aftermovie der JP Poolparty 2021, mit Whirlpool und Cocktailbar.",
+      "url": "https://www.youtube.com/watch?v=ZCvVEFKuC_o",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Poolparty2021.webp",
+      "alt": "Garten bei Nacht mit beleuchtetem Zelt und Whirlpool",
+      "youtube": "ZCvVEFKuC_o",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2024-fun",
+      "title": "Ski 2024 · Fun Cut",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski"
+      ],
+      "year": 2024,
+      "text": "Die verspielte Fassung des Aftermovies zum Skiurlaub 2024, geschnitten auf KI-generierte Musik.",
+      "url": "https://www.youtube.com/watch?v=dJX9U7F-FIM",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2024fun.webp",
+      "alt": "Ein Skifahrer mit Helm in Nahaufnahme an der Piste",
+      "youtube": "dJX9U7F-FIM",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "sailing-2019",
+      "title": "Segeln 2019",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Segeln"
+      ],
+      "year": 2019,
+      "text": "Unsere erste gemeinsame Segelreise, auf dem IJsselmeer.",
+      "url": "https://www.youtube.com/watch?v=Vt3wFY_ldt4",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Sailing2019.webp",
+      "alt": "Blick vom Deck eines Segelschiffs über den Hafen",
+      "youtube": "Vt3wFY_ldt4",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "poolparty-2020",
+      "title": "Poolparty 2020",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Event"
+      ],
+      "year": 2020,
+      "text": "Offizieller Aftermovie der JP Poolparty 2020.",
+      "url": "https://www.youtube.com/watch?v=6Qai_0gckB4",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Poolparty2020.webp",
+      "alt": "Garten in der Dämmerung mit grünem Laser, Stehtischen und Partyzelt",
+      "youtube": "6Qai_0gckB4",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2023",
+      "title": "Ski 2023",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski"
+      ],
+      "year": 2023,
+      "text": "Der Aftermovie zu unserem Skiurlaub 2023.",
+      "url": "https://www.youtube.com/watch?v=CLalueWRmLI",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2023.webp",
+      "alt": "Zwei Skifahrer mit Helm und Skibrille vor einer Seilbahnstation",
+      "youtube": "CLalueWRmLI",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2020",
+      "title": "Ski 2020 · Bad Gastein",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski",
+        "Drohne"
+      ],
+      "year": 2020,
+      "text": "Winterurlaub in Bad Gastein, mit Zeitlupen und Drohnenaufnahmen.",
+      "url": "https://www.youtube.com/watch?v=KYahVktrq_I",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2020.webp",
+      "alt": "Ein Snowboarder fährt die Piste hinunter",
+      "youtube": "KYahVktrq_I",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "bodensee-2020",
+      "title": "Bodensee 2020",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Wassersport"
+      ],
+      "year": 2020,
+      "text": "Wassersport und Ausflüge am Bodensee, über und unter Wasser gefilmt.",
+      "url": "https://www.youtube.com/watch?v=8p3xwe7amDE",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Bodensee2020.webp",
+      "alt": "Blick vom Bug eines Motorboots über den See",
+      "youtube": "8p3xwe7amDE",
+      "featured": null,
+      "isNew": false
+    },
+    {
+      "id": "skiing-2019",
+      "title": "Ski 2019 · Feldberg",
+      "kind": "filme",
+      "tags": [
+        "Aftermovie",
+        "Ski"
+      ],
+      "year": 2019,
+      "text": "Mein erster Ski-Aftermovie: ein Kurzurlaub am Feldberg im Schwarzwald.",
+      "url": "https://www.youtube.com/watch?v=-VTPliFOTA0",
+      "urlLabel": "Ansehen",
+      "repo": null,
+      "image": "assets/img/Skiing2019.webp",
+      "alt": "Ein Skifahrer springt über eine Box, dahinter der Sessellift",
+      "youtube": "-VTPliFOTA0",
+      "featured": null,
+      "isNew": false
+    }
+  ]
+}

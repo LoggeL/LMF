@@ -1,0 +1,113 @@
+{
+  "name": "Logge",
+  "claim": "Ich baue Apps, Spiele und KI-Tools und drehe Filme.",
+  "intro": "Hier findest du Browser-Spiele, Web-Apps, KI-Werkzeuge und Filme, zum Beispiel die Karaoke-App MelodAI, den Shooter Voxel Blitz und die Website fürs Kolpingtheater Ramsen.",
+  "about": [
+    "Ich bin Logge. Angefangen hat es mit Videos, inzwischen baue ich vor allem Software.",
+    "Vieles davon läuft direkt im Browser: Link öffnen und ausprobieren. Filme drehe ich weiterhin."
+  ],
+  "facts": [
+    {
+      "value": "150+",
+      "label": "Öffentliche Code-Repos auf GitHub"
+    },
+    {
+      "value": "64",
+      "label": "KI-Themen auf meiner Lernseite Learn AI"
+    },
+    {
+      "value": "12",
+      "label": "Aftermovies von Urlauben und Partys"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2014",
+      "text": "Mein erstes Video: ein sieben Sekunden langer Test mit After Effects."
+    },
+    {
+      "year": "2015",
+      "text": "Teil 1 unserer Fantasy-Trilogie „Selantis“. Dafür entsteht die Filmgruppe Palatina Films."
+    },
+    {
+      "year": "2018",
+      "text": "Meine erste richtige Website, gebaut für Palatina Films."
+    },
+    {
+      "year": "2020",
+      "text": "„Selantis“ Teil 3 erscheint. Darin spiele ich meine erste Hauptrolle."
+    },
+    {
+      "year": "2024",
+      "text": "MelodAI, meine Karaoke-App: Eine KI trennt den Gesang von der Musik."
+    },
+    {
+      "year": "2025",
+      "text": "Website fürs Kolpingtheater Ramsen mit Platzreservierung und QR-Ticket."
+    },
+    {
+      "year": "2026",
+      "text": "Voxel Blitz, ein Shooter im Browser für bis zu 32 Leute pro Raum."
+    }
+  ],
+  "partners": [
+    {
+      "name": "Kolpingtheater Ramsen",
+      "text": "Theatergruppe. Ich baue für sie die Website, Werkzeuge für die Proben und ein Kartenspiel.",
+      "url": "https://kolpingtheater-ramsen.de",
+      "logo": "assets/svg/KolpingLogo.svg"
+    },
+    {
+      "name": "Palatina Films",
+      "text": "Filmgruppe, bei der ich mitgespielt, VFX gemacht und die Website gebaut habe.",
+      "url": "https://loggel.github.io/PalatinaFilms/",
+      "logo": "assets/svg/palatinaFilms.svg"
+    },
+    {
+      "name": "JP",
+      "text": "Poolpartys, gemeinsame Reisen und ein Faible für Busse.",
+      "url": "https://jupeters.de",
+      "logo": "assets/svg/jp.svg"
+    },
+    {
+      "name": "CFW",
+      "text": "YouTube-Kanal über Ausflüge, Reisen und Wanderungen. Für CFW habe ich außerdem ein Karteikartensystem gebaut.",
+      "url": "https://www.youtube.com/channel/UClU8mK17SZwqCLDES0olV1w",
+      "logo": "assets/svg/CFW.svg"
+    },
+    {
+      "name": "Xenon",
+      "text": "Discord-Bot für Server-Backups. Ich habe dafür einen KI-Support-Bot gebaut, der Fragen anhand der Dokumentation beantwortet.",
+      "url": "https://github.com/LoggeL/xenon-support-bot",
+      "logo": "assets/svg/xenon.svg"
+    },
+    {
+      "name": "Gummibärenbande",
+      "text": "Deutschsprachige Gaming-Community auf Discord.",
+      "url": "https://discord.gg/K7Tjtfq",
+      "logo": "assets/svg/discord.svg"
+    }
+  ],
+  "contacts": [
+    {
+      "label": "E-Mail",
+      "value": "hyper.xjo@gmail.com",
+      "url": "mailto:hyper.xjo@gmail.com"
+    },
+    {
+      "label": "Discord",
+      "value": "Gummibärenbande beitreten",
+      "url": "https://discord.gg/ma457gpGvw"
+    },
+    {
+      "label": "Telegram",
+      "value": "@LoggeL",
+      "url": "https://t.me/LoggeL"
+    },
+    {
+      "label": "GitHub",
+      "value": "LoggeL",
+      "url": "https://github.com/LoggeL"
+    }
+  ]
+}

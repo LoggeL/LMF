@@ -1,5 +1,5 @@
 /**
- * Minimal JPEG/EXIF reader for the GPS check (validate rule 21) and scripts/strip-gps.mjs.
+ * Minimal JPEG/EXIF reader for scripts/strip-gps.mjs.
  * Finds the APP1 "Exif" segment, walks IFD0 and returns the GPS IFD pointer (tag 0x8825).
  */
 const GPS_TAG = 0x8825;

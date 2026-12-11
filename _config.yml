@@ -1,7 +1,7 @@
 # GitHub Pages (branch deploy, Jekyll). The site itself is plain static files: nothing here has
-# front matter, so Jekyll only copies. This file keeps dev-only and legacy files out of the
-# published artifact; they stay in the repo. (Jekyll 3: this list replaces the default excludes,
-# so node_modules and the lockfile are listed again.)
+# front matter, so Jekyll only copies. This file keeps sources, dev tools and private files out of
+# the published artifact. (Jekyll 3: this list replaces the default excludes, so node_modules and
+# the lockfile are listed again.) Never shorten this list: several entries protect private data.
 exclude:
   - node_modules/
   - package.json
@@ -14,29 +14,37 @@ exclude:
   - work/
   - test-results/
   - playwright-report/
-  # stylesheets and font of the previous site version; nothing in the redesign loads them
-  # (css/paper.min.css stays: index.old.html, the 2020 site, still links it)
+  # sources of the page (index.html, css/site.css and js/site.js are built from them) and local
+  # preview builds (node scripts/build.mjs --preview <name>)
+  - src/
+  - preview-*.html
+  # build input and leftover gallery scripts: the pages are pre-rendered and load none of this
+  - data/
+  - gallery/assets/data/
+  - gallery/assets/js/
+  - gallery/assets/scripts/
+  # stylesheets and font of earlier site versions; the files are gone, the entries stay
   - css/lmf.css
   - css/lmf.min.css
   - css/normalize.min.css
   - assets/fonts/Montserrat.woff2
   # encoder binary (10 MB), kept in the repo on the owner's instruction, never served
   - assets/img/avifenc.exe
-  # gallery full-size originals: 60 of 77 still carry GPS EXIF (spec §3.16 #2). Nothing links to them
-  # (the gallery uses large/medium/small/thumb, which have no GPS); they stay in the repo, unserved,
-  # until the owner approves scripts/strip-gps.mjs. gallery/assets/js/main.js is the legacy script
-  # that linked them; gallery/index.html no longer loads it.
+  # gallery full-size originals: 60 of 77 still carry GPS EXIF. Nothing links to them (the gallery
+  # uses large/medium/small/thumb, which have no GPS); they stay in the repo, unserved, until the owner
+  # approves scripts/strip-gps.mjs (docs/decisions.json "stripGps"). gallery/assets/js/main.js is the
+  # legacy script that linked them; gallery/index.html no longer loads it.
   - gallery/assets/img/original/
-  # Marathon Trainer screenshots: race, date, goal time and training log (§3.16 #5). Unreferenced.
+  # Marathon Trainer screenshots: race, date, goal time and training log. Unreferenced.
   - assets/img/MarathonTrainer.png
   - assets/img/MarathonTrainer.jpg
   - assets/img/MarathonTrainer.webp
   - assets/img/MarathonTrainer.avif
-  # old Kolpingtheater screenshot with ensemble faces (§2.3), replaced by KolpingtheaterSaalplan.webp
+  # old Kolpingtheater screenshot with ensemble faces, replaced by KolpingtheaterSaalplan.webp
   - assets/img/Kolpingtheater.jpg
   - assets/img/Kolpingtheater.webp
   - assets/img/Kolpingtheater.avif
-  # Serotonin is hidden (docs/decisions.json "serotonin": "hide", §3.16 #1). Unreferenced.
+  # Serotonin is hidden (docs/decisions.json "serotonin": "hide"). Unreferenced.
   - assets/img/Serotonin.webp
   # screenshots of the projects the owner removed on 28.09.2026 (docs/decisions.json → excludedProjects).
   # They stay on disk as instructed, unreferenced and unserved.

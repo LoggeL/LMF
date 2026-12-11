@@ -1,0 +1,280 @@
+/* Filme: Kino-Ansicht mit Leiste. Nur Selektoren mit Präfix .fi / .fi- */
+
+.fi {
+  --fi-edge: max(var(--pad), calc((100% - var(--wrap)) / 2));
+  overflow: clip;
+  border-top: 1px solid var(--line);
+  background: #040406;
+}
+
+.fi .section-head p { max-width: 34em; } /* breit in einer Zeile, rechtsbündig wie bei den Highlights */
+/* Text liegt über dem Leuchten der Bühne */
+.fi .section-head,
+.fi-info,
+.fi-reel { position: relative; z-index: 1; }
+
+/* ---------- Bühne und Beschreibung ---------- */
+.fi-theater {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  gap: clamp(28px, 3.6vw, 52px);
+  align-items: center;
+}
+.fi-screen { position: relative; min-width: 0; }
+.fi-glow { /* Farben des Vorschaubilds leuchten hinter der Bühne */
+  position: absolute;
+  inset: -2% -1% -4%;
+  opacity: 0.75;
+  filter: blur(64px) saturate(2) brightness(1.15);
+  pointer-events: none;
+}
+.fi-glow img { width: 100%; height: 100%; object-fit: cover; }
+.fi-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: #000;
+  box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9);
+  isolation: isolate;
+}
+.fi-stage::after { /* feine Kante über Bild und Video */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.fi-poster { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; }
+.fi-poster:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.fi-poster:focus-visible::after { /* Rahmen über dem Bild, das sonst den Umriss verdeckt */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 4px var(--focus);
+}
+.fi-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--fi-zoom, 1));
+  transition: transform 0.9s var(--ease), filter 0.3s;
+}
+.fi-poster:hover img { transform: scale(calc(var(--fi-zoom, 1) * 1.025)); }
+
+.fi-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 7vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.14), 0 18px 44px -8px rgba(0, 0, 0, 0.7);
+  transition: scale 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.2s;
+}
+.fi-play .ic { width: 38%; height: 38%; margin-left: 6%; }
+.fi-poster--ecke .fi-play { left: auto; top: auto; right: clamp(16px, 3%, 28px); bottom: clamp(16px, 5%, 28px); translate: none; }
+.fi-poster:hover .fi-play,
+.fi-poster:focus-visible .fi-play {
+  scale: 1.1;
+  background: var(--red-hover);
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.16), 0 18px 44px -8px rgba(0, 0, 0, 0.7);
+}
+
+.fi-stage iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Hochformat: Video mittig, dahinter das Vorschaubild unscharf */
+.fi-stage.is-vertical iframe { left: 50%; right: auto; width: auto; aspect-ratio: 9 / 16; translate: -50% 0; }
+.fi-stage.is-vertical .fi-poster img { filter: blur(26px) brightness(0.42); transform: scale(1.15); }
+.fi-stage.is-playing .fi-play { visibility: hidden; }
+
+.fi-noimg {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background: linear-gradient(140deg, #3a0612, #101016);
+  font-weight: 800;
+  text-align: center;
+}
+
+.fi-info { min-width: 0; }
+.fi-kicker {
+  font: 600 var(--fs-meta) / 1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red2);
+}
+.fi-title {
+  margin: 10px 0 14px;
+  font-size: clamp(28px, 2.9vw, 42px);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.fi-title-sub { display: block; font-weight: 500; color: var(--soft); }
+.fi-text { max-width: 34em; font-size: 17px; color: var(--soft); }
+.fi .fi-yt { margin-top: 20px; }
+.fi-note { display: none; margin-top: 12px; font-size: var(--fs-meta); color: var(--dim); }
+.js .fi-note { display: block; }
+.js .fi-nojs { display: none; }
+
+.fi-parts { margin-top: 16px; border-top: 1px solid var(--line); }
+.fi-parts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  transition: background-color 0.2s;
+}
+.fi-parts a:hover { background: var(--card-hover); }
+.fi-parts a:focus-visible { outline-offset: -2px; }
+.fi-part-no { flex: none; width: 3.6em; color: var(--dim); }
+.fi-part-title { flex: 1; min-width: 0; font-weight: 700; }
+.fi-part-time { flex: none; font-family: var(--mono); font-size: var(--fs-meta); color: var(--dim); }
+.fi-parts a[aria-current] { background: rgba(217, 4, 41, 0.18); box-shadow: inset 3px 0 0 var(--red); }
+
+/* Wechsel: neues Bild und neuer Text blenden ein */
+.js .fi-stage .fi-poster.is-new { animation: fi-fade 0.5s var(--ease) both; }
+.js .fi-panel.is-new { animation: fi-rise 0.45s var(--ease) both; }
+@keyframes fi-fade { from { opacity: 0; } }
+@keyframes fi-rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Leiste ---------- */
+.fi-reel { margin-top: clamp(28px, 2.8vw, 40px); }
+.fi-reel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+.fi-reel-head h3 { font-size: var(--fs-h3); font-weight: 800; letter-spacing: -0.02em; }
+.fi-arrows { display: none; gap: 8px; }
+.js .fi-arrows { display: flex; }
+/* Nur das Symbol abdunkeln, damit der Fokusrahmen deutlich bleibt. */
+.fi .icon-btn[aria-disabled="true"] { cursor: default; border-color: var(--line); }
+.fi .icon-btn[aria-disabled="true"] .ic { opacity: 0.35; }
+
+/* Ohne JavaScript: alle Einträge als Raster. Mit JavaScript: eine Zeile zum Blättern. */
+.fi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px var(--gap);
+  padding: 10px var(--fi-edge) 8px;
+}
+.js .fi-strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--fi-edge);
+  scrollbar-width: none;
+}
+.js .fi-strip::-webkit-scrollbar { display: none; }
+/* Breite so, dass der letzte sichtbare Eintrag am Rand deutlich angeschnitten ist. */
+.js .fi-strip li { flex: 0 0 clamp(172px, 16.1vw, 232px); scroll-snap-align: start; }
+.fi-strip li { min-width: 0; }
+
+.fi-item { display: block; border-radius: var(--r); }
+.js .fi-item { height: 100%; }
+.fi-more { margin-top: 6px; font-size: var(--fs-meta); line-height: 1.45; color: var(--soft); }
+.fi-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--card);
+}
+.fi-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--fi-zoom, 1));
+  opacity: 0.72;
+  transition: opacity 0.25s, transform 0.6s var(--ease);
+}
+.fi-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.fi-item:hover img,
+.fi-item:focus-visible img,
+.fi-item[aria-current] img { opacity: 1; }
+.fi-item:hover img { transform: scale(calc(var(--fi-zoom, 1) * 1.06)); }
+.fi-item[aria-current] .fi-thumb::after { box-shadow: inset 0 0 0 3px var(--red2); }
+.fi-name {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--soft);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.fi-item:hover .fi-name,
+.fi-item[aria-current] .fi-name { color: var(--ink); }
+.fi-sub { display: block; margin-top: 2px; font-size: var(--fs-meta); color: var(--dim); }
+.fi-live {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 1;
+  display: none;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.fi-item.is-live .fi-live { display: block; }
+
+/* ---------- Schmaler ---------- */
+@media (max-width: 980px) {
+  .fi-theater { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 600px) {
+  .fi-stage { border-radius: var(--r); }
+  .fi-stage.is-vertical { aspect-ratio: auto; height: min(150vw, 72vh, 600px); }
+  .fi-play { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.14), 0 12px 30px -8px rgba(0, 0, 0, 0.7); }
+  .fi-poster--ecke .fi-play { width: 52px; right: 14px; bottom: 14px; }
+  .fi-title { margin: 6px 0 8px; font-size: 27px; }
+  .fi-text { font-size: var(--fs-body); }
+  .fi-theater { gap: 16px; }
+  .fi .fi-yt { margin-top: 12px; }
+  .fi-note { margin-top: 6px; }
+  .fi-reel { margin-top: 18px; }
+  .fi-strip { padding-block: 8px 6px; }
+  .fi-parts { margin-top: 12px; }
+  .fi-arrows,
+  .js .fi-arrows { display: none; }
+  .js .fi-strip li { flex-basis: 156px; }
+  .fi-strip { gap: 14px 12px; }
+}

@@ -5,10 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node scripts/validate.mjs",
-    "import": "node scripts/import-research.mjs",
-    "snapshot": "node scripts/snapshot-github.mjs",
-    "prerender": "node scripts/prerender.mjs",
+    "build": "node scripts/build.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
     "gallery": "node scripts/build-gallery.mjs",
     "test": "playwright test"
   },
