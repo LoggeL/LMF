@@ -1,7 +1,7 @@
 {
   "_comment": "Owner decisions (spec §3.16). Defaults as of 28.09.2026. scripts/validate.mjs reads this file.",
   "serotonin": "hide",
-  "stripGps": "pending",
+  "stripGps": "done",
   "allowPlaceNames": false,
   "setlistToBands": true,
   "marathonPersonalData": "hide",

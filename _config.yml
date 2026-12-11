@@ -30,10 +30,10 @@ exclude:
   - assets/fonts/Montserrat.woff2
   # encoder binary (10 MB), kept in the repo on the owner's instruction, never served
   - assets/img/avifenc.exe
-  # gallery full-size originals: 60 of 77 still carry GPS EXIF. Nothing links to them (the gallery
-  # uses large/medium/small/thumb, which have no GPS); they stay in the repo, unserved, until the owner
-  # approves scripts/strip-gps.mjs (docs/decisions.json "stripGps"). gallery/assets/js/main.js is the
-  # legacy script that linked them; gallery/index.html no longer loads it.
+  # gallery full-size originals: GPS EXIF stripped on 11.12.2026 (docs/decisions.json "stripGps"; older
+  # git revisions still hold it). Nothing links to them (the gallery uses large/medium/small/thumb), so
+  # they stay unserved. gallery/assets/js/main.js is the legacy script that linked them;
+  # gallery/index.html no longer loads it.
   - gallery/assets/img/original/
   # Marathon Trainer screenshots: race, date, goal time and training log. Unreferenced.
   - assets/img/MarathonTrainer.png
